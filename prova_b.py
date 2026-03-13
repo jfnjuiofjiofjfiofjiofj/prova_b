@@ -53,10 +53,10 @@ def converter_para_fahrenheit(t_celsius):
 # Dica: O caso base ocorre quando o numerador for menor que o denominador (retorna 0).
 # O passo recursivo subtrai o denominador do numerador e soma 1 ao resultado 
 # da chamada recursiva.
-def divisao_recursiva(numerador, denominador):
-    import math 
-    x = math.fmod(numerador, denominador)
-    return x
+def divisao_inteira(numerador, denominador):
+    if numerador < denominador:
+        return 0
+    return 1 + divisao_inteira(numerador - denominador, denominador)
 
 
 # ==============================================================================
@@ -69,10 +69,10 @@ def divisao_recursiva(numerador, denominador):
 # como argumento padrão numa função de pré-processamento de dados."
 
 RESPOSTA_Q5 = """
-Uma estrutrura de dados imutável é usada para exibir algo inalterável, 
-já uma mutável é usada para fornecer dados que podem ser excluídos,
+Uma estrutrura de dados imutável é usada para exibir algo inalterável, uma constante,  
+já uma estrutura mutável é usada para fornecer dados que podem ser excluídos,
 alterados, ou adicionados. Se você tentar mudar uma estrutura imutável
- em uma função, o código dará erro.
+em uma função, o código dará erro.
 """
 
 if __name__ == "__main__":
@@ -82,5 +82,4 @@ if __name__ == "__main__":
     # print(divisao_recursiva(17, 5)) # Deve imprimir 3
     print(converter_para_fahrenheit([20, 10, 20]))
     print(ordenar_por_preco([("Teclado", 50), ("Arvore", 80), ("cebola", 10)]))
-    print(filtrar_aprovados([("Renato", 5), ("Joao", 8), ("cenora", 10)]))
     pass
